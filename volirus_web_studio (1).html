@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Volirus Web Studio — Premium Web Design, Hyderabad</title>
+<meta name="description" content="Volirus Web Studio crafts blazing-fast, stunning websites for Hyderabad businesses. Business sites, e-commerce, landing pages — delivered in days."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --v:#7c3aed;--v2:#a78bfa;--v3:#ddd6fe;
+  --acc:#f59e0b;--acc2:#fbbf24;
+  --dark:#06050f;--dark2:#0d0b1e;--dark3:#130f2a;
+  --card:rgba(124,58,237,0.07);--card2:rgba(124,58,237,0.11);
+  --border:rgba(167,139,250,0.14);--border2:rgba(167,139,250,0.24);
+  --text:#f5f3ff;--muted:rgba(245,243,255,0.52);--white:#fff;
+  --glow:0 0 60px rgba(124,58,237,0.25);
+  --radius:16px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--dark);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* ─── CANVAS ─── */
+#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.3}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-36px);transition:opacity .75s ease,transform .75s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(36px);transition:opacity .75s ease,transform .75s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.92);transition:opacity .75s ease,transform .75s ease}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+
+/* ─── NAV ─── */
+nav{
+  position:sticky;top:0;z-index:999;
+  padding:0 32px;height:64px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(6,5,15,0.88);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  transition:background .3s;
+}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--v),var(--acc));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:#fff;
+  box-shadow:0 0 22px rgba(124,58,237,.5);
+  animation:pulsemark 3s ease-in-out infinite;flex-shrink:0;
+}
+@keyframes pulsemark{0%,100%{box-shadow:0 0 22px rgba(124,58,237,.45)}50%{box-shadow:0 0 38px rgba(124,58,237,.8)}}
+.logo-text-wrap{display:flex;flex-direction:column;line-height:1}
+.logo-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--white);letter-spacing:-.01em}
+.logo-name span{color:var(--v2)}
+.logo-tagline{font-size:.58rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-size:.77rem;
+  padding:7px 13px;border-radius:8px;letter-spacing:.04em;text-transform:uppercase;
+  transition:color .2s,background .2s;cursor:pointer;font-weight:500;
+}
+.nav-links a:hover{color:var(--white);background:rgba(167,139,250,.1)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--v),#8b21f5);color:#fff;font-size:.77rem;font-weight:700;
+  padding:9px 20px;border-radius:9px;border:none;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;
+  transition:transform .15s,box-shadow .2s;
+  box-shadow:0 4px 18px rgba(124,58,237,.3);
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(124,58,237,.55)}
+.nav-mobile-btn{display:none;background:none;border:none;cursor:pointer;padding:4px;color:var(--muted)}
+.nav-mobile-btn svg{width:22px;height:22px}
+@media(max-width:700px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .nav-mobile-btn{display:flex}
+}
+/* active nav link */
+.nav-links a.nav-active{color:var(--white);background:rgba(167,139,250,.1)}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;z-index:1;
+  min-height:96vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:80px 24px 60px;overflow:hidden;
+}
+.hero-bg-glow{
+  position:absolute;top:-120px;left:50%;transform:translateX(-50%);
+  width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(124,58,237,.22) 0%,rgba(124,58,237,.06) 42%,transparent 68%);
+  pointer-events:none;animation:heroglow 8s ease-in-out infinite;
+}
+.hero-bg-glow2{
+  position:absolute;bottom:-150px;left:50%;transform:translateX(-50%);
+  width:600px;height:400px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(245,158,11,.1) 0%,transparent 70%);
+  pointer-events:none;animation:heroglow2 10s 3s ease-in-out infinite;
+}
+@keyframes heroglow{0%,100%{transform:translateX(-50%) scale(1);opacity:.8}50%{transform:translateX(-50%) scale(1.12);opacity:1}}
+@keyframes heroglow2{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.18)}}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(50px)}
+.hero-orb-1{width:220px;height:220px;top:12%;left:-8%;background:rgba(124,58,237,.18);animation:floatorb1 14s ease-in-out infinite}
+.hero-orb-2{width:160px;height:160px;top:20%;right:-6%;background:rgba(245,158,11,.13);animation:floatorb2 11s 3s ease-in-out infinite}
+.hero-orb-3{width:120px;height:120px;bottom:18%;left:12%;background:rgba(167,139,250,.15);animation:floatorb1 9s 1.5s ease-in-out infinite}
+.hero-orb-4{width:80px;height:80px;bottom:28%;right:15%;background:rgba(245,158,11,.1);animation:floatorb2 7s 5s ease-in-out infinite}
+@keyframes floatorb1{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-24px)}66%{transform:translate(-12px,12px)}}
+@keyframes floatorb2{0%,100%{transform:translate(0,0)}33%{transform:translate(-14px,20px)}66%{transform:translate(10px,-14px)}}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(124,58,237,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,.035) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:radial-gradient(ellipse 75% 55% at 50% 35%,rgba(0,0,0,.55),transparent);
+  -webkit-mask-image:radial-gradient(ellipse 75% 55% at 50% 35%,rgba(0,0,0,.55),transparent);
+}
+.hero-scan{
+  position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent 0%,rgba(167,139,250,.5) 50%,transparent 100%);
+  pointer-events:none;animation:scanline 9s linear infinite;top:0;
+}
+@keyframes scanline{0%{top:-2px;opacity:0}4%{opacity:1}96%{opacity:.3}100%{top:100%;opacity:0}}
+
+/* hero badge */
+.badge{
+  position:relative;z-index:2;
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--v2);
+  border:1px solid rgba(167,139,250,.3);background:rgba(124,58,237,.12);
+  padding:8px 20px;border-radius:40px;margin-bottom:28px;
+  backdrop-filter:blur(10px);animation:fadein .6s ease both;
+}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.pulse-dot{width:7px;height:7px;background:var(--acc2);border-radius:50%;animation:pulsedot 1.8s ease-in-out infinite;flex-shrink:0}
+@keyframes pulsedot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+/* hero heading */
+.hero h1{
+  position:relative;z-index:2;
+  font-family:'Syne',sans-serif;font-size:clamp(2.6rem,9vw,4.4rem);font-weight:800;
+  line-height:1.0;letter-spacing:-.055em;color:var(--white);
+  margin-bottom:0;animation:fadein .7s .12s ease both;
+}
+.hero h1 em{font-style:normal;background:linear-gradient(110deg,var(--v2) 5%,var(--acc2) 95%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-cursor{display:inline-block;width:3px;height:.85em;background:var(--acc2);margin-left:4px;vertical-align:-.05em;animation:blinkcursor 1.1s step-end infinite}
+@keyframes blinkcursor{0%,100%{opacity:1}50%{opacity:0}}
+
+/* hero subtitle */
+.hero-sub{
+  position:relative;z-index:2;
+  font-size:1.05rem;color:var(--muted);line-height:1.8;
+  max-width:520px;margin:22px auto 36px;font-weight:300;
+  animation:fadein .7s .22s ease both;
+}
+.hero-sub strong{color:var(--v3);font-weight:500}
+
+/* hero trust strip */
+.hero-trust{
+  position:relative;z-index:2;
+  display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;
+  animation:fadein .7s .3s ease both;
+}
+.ht-item{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted);font-weight:400}
+.ht-item svg{width:15px;height:15px;color:var(--acc2);flex-shrink:0}
+
+/* hero buttons */
+.hero-btns{
+  position:relative;z-index:2;
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  animation:fadein .7s .38s ease both;
+}
+.btn{padding:14px 28px;border-radius:11px;font-size:.9rem;font-weight:600;cursor:pointer;border:none;letter-spacing:.02em;transition:transform .15s,box-shadow .2s,background .2s;font-family:'Plus Jakarta Sans',sans-serif}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--v) 0%,#8b21f5 100%);color:#fff;box-shadow:0 6px 24px rgba(124,58,237,.38)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(124,58,237,.58)}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid rgba(167,139,250,.28)}
+.btn-ghost:hover{color:var(--white);border-color:rgba(167,139,250,.55);background:rgba(124,58,237,.09)}
+.btn-accent{background:linear-gradient(135deg,var(--acc),#e07c00);color:#fff;box-shadow:0 6px 22px rgba(245,158,11,.3)}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(245,158,11,.5)}
+
+/* hero stats bar */
+.hero-statsbar{
+  position:relative;z-index:2;
+  display:flex;gap:0;margin-top:56px;
+  background:rgba(124,58,237,.07);border:1px solid var(--border);border-radius:18px;
+  overflow:hidden;animation:fadein .7s .48s ease both;width:100%;max-width:500px;
+}
+.hsb-item{flex:1;padding:18px 14px;text-align:center;border-right:1px solid var(--border);position:relative}
+.hsb-item:last-child{border-right:none}
+.hsb-num{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--v2),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hsb-label{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
+
+/* ─── SECTIONS BASE ─── */
+section{padding:80px 24px;position:relative;z-index:1}
+.container{max-width:960px;margin:0 auto}
+.section-tag{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--v2);margin-bottom:10px;font-weight:500}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,5vw,2.4rem);font-weight:800;color:var(--white);margin-bottom:10px;line-height:1.08;letter-spacing:-.03em}
+.section-sub{font-size:.92rem;color:var(--muted);line-height:1.8;margin-bottom:44px;font-weight:300;max-width:520px}
+.section-title span{background:linear-gradient(110deg,var(--v2),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ─── MARQUEE TICKER ─── */
+.ticker-wrap{
+  position:relative;z-index:1;overflow:hidden;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:rgba(124,58,237,.04);padding:14px 0;
+}
+.ticker{display:flex;gap:0;animation:ticker 22s linear infinite;width:max-content}
+.ticker-item{
+  display:flex;align-items:center;gap:12px;padding:0 30px;
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap;
+}
+.ticker-dot{width:5px;height:5px;border-radius:50%;background:var(--v2);flex-shrink:0}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ─── SERVICES ─── */
+.services-section{background:var(--dark2)}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.service-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 22px;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s,box-shadow .3s;cursor:default;
+}
+.service-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 28% 18%,rgba(124,58,237,.1),transparent 60%);opacity:0;transition:opacity .3s}
+.service-card:hover{border-color:rgba(124,58,237,.5);transform:translateY(-4px);box-shadow:0 16px 50px rgba(124,58,237,.2)}
+.service-card:hover::before{opacity:1}
+.service-card.featured{border-color:rgba(167,139,250,.35);background:linear-gradient(135deg,rgba(124,58,237,.13),rgba(124,58,237,.05))}
+.service-card.featured::after{content:'POPULAR';position:absolute;top:14px;right:14px;font-size:.56rem;letter-spacing:.14em;background:linear-gradient(135deg,var(--v),#9333ea);color:#fff;padding:3px 9px;border-radius:20px;font-weight:700}
+.s-icon{width:48px;height:48px;border-radius:13px;background:rgba(124,58,237,.15);border:1px solid rgba(167,139,250,.22);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;transition:transform .25s,box-shadow .25s}
+.service-card:hover .s-icon{transform:scale(1.1);box-shadow:0 0 22px rgba(124,58,237,.4)}
+.s-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:8px}
+.s-desc{font-size:.82rem;color:var(--muted);line-height:1.7;font-weight:300}
+.s-features{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.s-features li{font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:7px}
+.s-features li::before{content:'✓';color:var(--v2);font-weight:700;font-size:.8rem}
+.s-price{display:inline-block;margin-top:16px;font-size:.82rem;font-weight:700;color:var(--acc2);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.24);padding:4px 12px;border-radius:20px}
+
+/* ─── WHY US ─── */
+.why-section{background:var(--dark3)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.why-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px 20px;transition:border-color .3s,transform .25s}
+.why-card:hover{border-color:var(--border2);transform:translateY(-3px)}
+.why-icon{font-size:1.7rem;margin-bottom:12px;display:block}
+.why-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:7px}
+.why-desc{font-size:.8rem;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* ─── ABOUT ─── */
+.about-section{}
+.about-inner{display:flex;flex-direction:column;gap:32px}
+.about-text p{font-size:.92rem;color:var(--muted);line-height:1.85;margin-bottom:14px;font-weight:300}
+.about-text p:last-child{margin-bottom:0}
+.about-text strong{color:var(--v3);font-weight:500}
+.about-pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.about-pill{font-size:.72rem;color:var(--v2);border:1px solid rgba(167,139,250,.25);background:rgba(124,58,237,.08);padding:5px 13px;border-radius:20px;letter-spacing:.04em}
+.about-vals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-val{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:18px 16px;text-align:center}
+.about-val-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;background:linear-gradient(135deg,var(--v2),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.about-val-label{font-size:.7rem;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.07em}
+
+/* ─── INDUSTRIES ─── */
+.industries-section{background:var(--dark2)}
+.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.industry-card{
+  background:var(--card);border:1px solid var(--border);border-radius:13px;
+  padding:20px 16px;text-align:center;transition:border-color .3s,transform .25s,box-shadow .25s;cursor:default;
+}
+.industry-card:hover{border-color:rgba(167,139,250,.35);transform:translateY(-3px);box-shadow:0 10px 32px rgba(124,58,237,.16)}
+.ind-icon{font-size:1.6rem;margin-bottom:10px;display:block}
+.ind-name{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--white);margin-bottom:5px}
+.ind-desc{font-size:.72rem;color:var(--muted);line-height:1.6;font-weight:300}
+
+/* ─── PROCESS ─── */
+.process-section{background:var(--dark3)}
+.process-steps{display:flex;flex-direction:column;gap:0;position:relative}
+.process-steps::before{content:'';position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:linear-gradient(to bottom,var(--v),var(--acc));opacity:.25;z-index:0}
+.p-step{display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--border);position:relative;z-index:1}
+.p-step:last-child{border-bottom:none}
+.p-num{
+  min-width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(124,58,237,.1));
+  border:1.5px solid rgba(167,139,250,.35);
+  color:var(--v2);font-family:'Syne',sans-serif;font-weight:800;font-size:.88rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .3s,box-shadow .3s;
+}
+.p-step:hover .p-num{background:rgba(124,58,237,.4);box-shadow:0 0 22px rgba(124,58,237,.45)}
+.p-content{}
+.p-title{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:700;color:var(--white);margin-bottom:6px}
+.p-desc{font-size:.82rem;color:var(--muted);line-height:1.72;font-weight:300}
+.p-time{font-size:.68rem;color:var(--acc2);margin-top:7px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+
+/* ─── PORTFOLIO ─── */
+.portfolio-section{}
+.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.portfolio-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s;cursor:default;
+}
+.portfolio-card:hover{border-color:rgba(124,58,237,.45);transform:translateY(-4px);box-shadow:0 14px 44px rgba(124,58,237,.2)}
+.portfolio-thumb{
+  height:130px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.portfolio-thumb-inner{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:2.4rem;position:relative;z-index:1;
+}
+.pt-restaurant{background:linear-gradient(135deg,#1a0a2e,#2d1060)}
+.pt-boutique{background:linear-gradient(135deg,#0a1a1a,#0d3030)}
+.pt-fitness{background:linear-gradient(135deg,#1a0d00,#3d1f00)}
+.pt-education{background:linear-gradient(135deg,#0a0d1a,#1a2060)}
+.portfolio-info{padding:18px 18px 20px}
+.portfolio-title{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;color:var(--white);margin-bottom:5px}
+.portfolio-category{font-size:.7rem;color:var(--v2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:9px}
+.portfolio-desc{font-size:.78rem;color:var(--muted);line-height:1.65;font-weight:300}
+.portfolio-result{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;color:var(--acc2);font-weight:600;margin-top:10px}
+.portfolio-result::before{content:'📈';font-size:.75rem}
+
+/* ─── PRICING ─── */
+.pricing-section{background:var(--dark2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.pricing-grid{grid-template-columns:1fr}}
+.pricing-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 22px;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+}
+.pricing-card.popular{border-color:rgba(124,58,237,.5);background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(124,58,237,.05))}
+.pricing-card.popular::before{content:'MOST POPULAR';position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:.56rem;letter-spacing:.16em;background:linear-gradient(135deg,var(--v),#9333ea);color:#fff;padding:4px 16px;border-radius:0 0 12px 12px;font-weight:700}
+.price-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:4px}
+.price-tagline{font-size:.78rem;color:var(--muted);margin-bottom:18px}
+.price-amount{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--white);line-height:1}
+.price-amount sup{font-size:1rem;vertical-align:.5em}
+.price-amount sub{font-size:.7rem;color:var(--muted);font-weight:400}
+.price-features{list-style:none;margin:18px 0;display:flex;flex-direction:column;gap:9px}
+.price-features li{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:9px}
+.price-features li .pf-check{color:var(--v2);font-size:.9rem;flex-shrink:0;font-weight:700}
+.price-features li .pf-x{color:rgba(245,243,255,.2);font-size:.9rem;flex-shrink:0}
+.price-cta{width:100%;padding:13px;border-radius:10px;margin-top:4px}
+
+/* ─── TESTIMONIALS ─── */
+.reviews-section{background:var(--dark3)}
+.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:640px){.review-grid{grid-template-columns:1fr}}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:border-color .3s,transform .25s}
+.review-card:hover{border-color:rgba(167,139,250,.3);transform:translateY(-4px);box-shadow:0 12px 38px rgba(124,58,237,.15)}
+.stars{color:var(--acc2);font-size:.88rem;margin-bottom:13px;letter-spacing:3px}
+.review-text{font-size:.86rem;color:var(--muted);line-height:1.78;margin-bottom:18px;font-style:italic;font-weight:300}
+.reviewer{display:flex;align-items:center;gap:13px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(245,158,11,.2));border:1.5px solid rgba(167,139,250,.3);color:var(--v2);font-family:'Syne',sans-serif;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.reviewer-name{font-size:.88rem;font-weight:600;color:var(--white)}
+.reviewer-loc{font-size:.73rem;color:var(--muted)}
+
+/* ─── FAQ ─── */
+.faq-section{}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:border-color .25s}
+.faq-item.open{border-color:rgba(167,139,250,.3)}
+.faq-question{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;cursor:pointer;
+  font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;color:var(--white);
+  user-select:none;gap:12px;
+}
+.faq-question:hover{color:var(--v2)}
+.faq-arrow{width:20px;height:20px;border-radius:50%;background:rgba(124,58,237,.15);border:1px solid rgba(167,139,250,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s,background .25s;font-size:.7rem;color:var(--v2)}
+.faq-item.open .faq-arrow{transform:rotate(180deg);background:rgba(124,58,237,.3)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease;padding:0 20px}
+.faq-item.open .faq-answer{max-height:300px;padding:0 20px 18px}
+.faq-answer p{font-size:.84rem;color:var(--muted);line-height:1.75;font-weight:300}
+
+/* ─── CONTACT ─── */
+.contact-section{background:var(--dark2)}
+.contact-inner{display:grid;grid-template-columns:1fr;gap:28px}
+.contact-intro p{font-size:.9rem;color:var(--muted);line-height:1.82;margin-bottom:20px;font-weight:300}
+.contact-ways{display:flex;flex-direction:column;gap:0}
+.contact-row{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--border);
+  transition:background .2s;
+}
+.contact-row:last-child{border-bottom:none}
+.c-icon-wrap{width:42px;height:42px;border-radius:12px;background:rgba(124,58,237,.13);border:1px solid rgba(167,139,250,.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;transition:transform .2s,box-shadow .2s}
+.contact-row:hover .c-icon-wrap{transform:scale(1.08);box-shadow:0 0 18px rgba(124,58,237,.35)}
+.c-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.c-val{font-size:.9rem;color:var(--white);font-weight:600}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 22px}
+.form-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:20px}
+.form-row{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.form-row input,.form-row textarea,.form-row select{
+  background:rgba(124,58,237,.07);border:1px solid var(--border);border-radius:10px;
+  padding:12px 15px;color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;font-size:.86rem;
+  outline:none;transition:border-color .25s,background .25s;resize:none;
+}
+.form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:rgba(167,139,250,.5);background:rgba(124,58,237,.12)}
+.form-row input::placeholder,.form-row textarea::placeholder{color:var(--muted)}
+.form-row select{appearance:none;cursor:pointer}
+.form-row select option{background:var(--dark2)}
+.form-row textarea{min-height:100px}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--dark3);border-top:1px solid var(--border);
+  padding:48px 24px 28px;position:relative;z-index:1;
+}
+.footer-top{display:grid;grid-template-columns:1fr;gap:36px;margin-bottom:36px}
+.footer-brand{}
+.footer-logo-row{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.footer-logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--v),var(--acc));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;color:#fff}
+.footer-logo-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:var(--white)}
+.footer-logo-name span{color:var(--v2)}
+.footer-brand-desc{font-size:.8rem;color:var(--muted);line-height:1.8;font-weight:300;max-width:260px}
+.footer-social{display:flex;gap:10px;margin-top:18px}
+.footer-social-link{
+  width:36px;height:36px;border-radius:9px;
+  background:rgba(124,58,237,.12);border:1px solid rgba(167,139,250,.2);
+  display:flex;align-items:center;justify-content:center;font-size:.85rem;
+  cursor:pointer;transition:background .2s,transform .2s,border-color .2s;text-decoration:none;
+  color:var(--muted);
+}
+.footer-social-link:hover{background:rgba(124,58,237,.28);border-color:rgba(167,139,250,.4);transform:translateY(-2px);color:var(--v2)}
+.footer-col-title{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;color:var(--white);margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase}
+.footer-links-list{display:flex;flex-direction:column;gap:9px}
+.footer-links-list a{font-size:.8rem;color:var(--muted);cursor:pointer;transition:color .2s;text-decoration:none}
+.footer-links-list a:hover{color:var(--v2)}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.footer-bottom{border-top:1px solid var(--border);padding-top:22px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.footer-copy{font-size:.73rem;color:var(--muted);font-weight:300}
+.footer-copy span{color:var(--v2)}
+
+/* ─── FORMSPREE FIELD ERRORS ─── */
+.fs-field-error{display:block;font-size:.74rem;color:#fca5a5;margin-top:5px;min-height:0;padding-left:2px}
+.fs-field-error:empty{display:none}
+input[aria-invalid="true"],textarea[aria-invalid="true"],select[aria-invalid="true"]{
+  border-color:rgba(220,38,38,.55)!important;
+  background:rgba(220,38,38,.07)!important;
+}
+[data-fs-submit-btn]:disabled{
+  opacity:.65;cursor:not-allowed;transform:none!important;
+}
+[data-fs-submit-btn]:disabled::after{
+  content:'';display:inline-block;
+  width:14px;height:14px;margin-left:10px;
+  border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+  border-radius:50%;animation:spin .8s linear infinite;
+  vertical-align:middle;
+}
+[data-fs-success]{animation:fadein .5s ease both}
+[data-fs-error]:not(:empty){display:block!important}
+.floating-cta{
+  position:fixed;bottom:22px;right:22px;z-index:9999;
+  background:linear-gradient(135deg,var(--v),#9333ea);
+  color:#fff;font-size:.8rem;font-weight:700;
+  padding:13px 22px;border-radius:40px;border:none;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  box-shadow:0 8px 34px rgba(124,58,237,.55);
+  display:flex;align-items:center;gap:9px;
+  transition:transform .2s,box-shadow .2s;
+  animation:floatcta 3.5s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ─── MOBILE TOUCH IMPROVEMENTS ─── */
+@media(max-width:700px){
+  section{padding:60px 18px}
+  .service-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .about-vals{grid-template-columns:1fr 1fr}
+  .portfolio-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .industry-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-inner{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(2.1rem,11vw,3.2rem)}
+  .hero-statsbar{flex-wrap:wrap}
+  .hsb-item{flex:1 1 45%;border-right:none;border-bottom:1px solid var(--border)}
+  .hsb-item:nth-child(odd){border-right:1px solid var(--border)}
+  .hsb-item:last-child,.hsb-item:nth-last-child(2){border-bottom:none}
+}
+
+/* bigger tap targets on mobile for form */
+@media(max-width:700px){
+  .form-row input,.form-row textarea,.form-row select{
+    padding:15px 16px;font-size:1rem;border-radius:12px;
+  }
+  .btn{padding:16px 24px;font-size:1rem;min-height:52px}
+  .contact-row{padding:18px 0}
+  .c-icon-wrap{width:48px;height:48px;font-size:1.3rem}
+}
+
+/* ─── CONTACT LAYOUT ─── */
+.contact-inner-solo{max-width:640px;margin:0 auto;text-align:left}
+.contact-ways-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.contact-ways-grid .contact-row{border-bottom:1px solid var(--border);border-right:none}
+.contact-ways-grid .contact-row:nth-child(odd){border-right:1px solid var(--border)}
+.contact-ways-grid .contact-row:nth-last-child(-n+2){border-bottom:none}
+@media(max-width:560px){
+  .contact-ways-grid{grid-template-columns:1fr}
+  .contact-ways-grid .contact-row{border-right:none!important}
+  .contact-ways-grid .contact-row:last-child{border-bottom:none}
+  .contact-ways-grid .contact-row:nth-last-child(-n+2){border-bottom:1px solid var(--border)}
+  .contact-ways-grid .contact-row:last-child{border-bottom:none}
+}
+
+@keyframes floatcta{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.floating-cta:hover{transform:translateY(-5px) scale(1.04);box-shadow:0 16px 46px rgba(124,58,237,.7)}
+.floating-cta:active{transform:scale(.96)}
+.wa-icon{font-size:1.05rem}
+
+/* ─── ANNOUNCEMENT BAR ─── */
+.announcement-bar{
+  background:linear-gradient(90deg,var(--v),#6d28d9,var(--v));
+  background-size:200% 100%;animation:bgshift 4s linear infinite;
+  text-align:center;padding:8px 16px;font-size:.72rem;color:#fff;
+  letter-spacing:.05em;font-weight:500;position:relative;z-index:1000;
+}
+@keyframes bgshift{0%{background-position:0%}100%{background-position:200%}}
+.announcement-bar span{opacity:.75;margin:0 8px}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  ⚡ Hyderabad's fastest web studio — websites delivered in 3 days <span>·</span>50+ happy clients
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark">V</div>
+    <div class="logo-text-wrap">
+      <div class="logo-name"><span>Volirus</span> Web Studio</div>
+      <div class="logo-tagline">Hyderabad · India</div>
+    </div>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#portfolio">Work</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="nav-cta" onclick="scrollTo('contact')">Get Quote</button>
+    <button class="nav-mobile-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menu">
+      <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="closeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU DROPDOWN -->
+<div id="mobileMenu" style="display:none;position:sticky;top:64px;z-index:998;background:rgba(6,5,15,0.97);border-bottom:1px solid rgba(167,139,250,.14);backdrop-filter:blur(20px);padding:8px 0 16px">
+  <a href="#services" onclick="closeMobileMenu()" style="display:block;padding:12px 28px;color:rgba(245,243,255,.65);text-decoration:none;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:color .2s;border-left:2px solid transparent" onmouseover="this.style.color='#fff';this.style.borderColor='#7c3aed'" onmouseout="this.style.color='rgba(245,243,255,.65)';this.style.borderColor='transparent'">Services</a>
+  <a href="#about" onclick="closeMobileMenu()" style="display:block;padding:12px 28px;color:rgba(245,243,255,.65);text-decoration:none;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:color .2s;border-left:2px solid transparent" onmouseover="this.style.color='#fff';this.style.borderColor='#7c3aed'" onmouseout="this.style.color='rgba(245,243,255,.65)';this.style.borderColor='transparent'">About</a>
+  <a href="#portfolio" onclick="closeMobileMenu()" style="display:block;padding:12px 28px;color:rgba(245,243,255,.65);text-decoration:none;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:color .2s;border-left:2px solid transparent" onmouseover="this.style.color='#fff';this.style.borderColor='#7c3aed'" onmouseout="this.style.color='rgba(245,243,255,.65)';this.style.borderColor='transparent'">Work</a>
+  <a href="#pricing" onclick="closeMobileMenu()" style="display:block;padding:12px 28px;color:rgba(245,243,255,.65);text-decoration:none;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:color .2s;border-left:2px solid transparent" onmouseover="this.style.color='#fff';this.style.borderColor='#7c3aed'" onmouseout="this.style.color='rgba(245,243,255,.65)';this.style.borderColor='transparent'">Pricing</a>
+  <a href="#reviews" onclick="closeMobileMenu()" style="display:block;padding:12px 28px;color:rgba(245,243,255,.65);text-decoration:none;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:color .2s;border-left:2px solid transparent" onmouseover="this.style.color='#fff';this.style.borderColor='#7c3aed'" onmouseout="this.style.color='rgba(245,243,255,.65)';this.style.borderColor='transparent'">Reviews</a>
+  <a href="#contact" onclick="closeMobileMenu()" style="display:block;padding:12px 28px;color:rgba(245,243,255,.65);text-decoration:none;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;font-weight:500;transition:color .2s;border-left:2px solid transparent" onmouseover="this.style.color='#fff';this.style.borderColor='#7c3aed'" onmouseout="this.style.color='rgba(245,243,255,.65)';this.style.borderColor='transparent'">Contact</a>
+  <div style="padding:12px 24px 4px">
+    <a href="#contact" onclick="closeMobileMenu()" style="text-decoration:none;display:block">
+      <button style="width:100%;background:linear-gradient(135deg,#7c3aed,#8b21f5);color:#fff;font-size:.82rem;font-weight:700;padding:12px 20px;border-radius:9px;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 18px rgba(124,58,237,.3)">Get Free Quote →</button>
+    </a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-bg-glow2"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-orb hero-orb-4"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-scan"></div>
+
+  <div class="badge"><span class="pulse-dot"></span> Now accepting new projects</div>
+
+  <h1>
+    Websites that<br>
+    <em>command attention</em><span class="hero-cursor"></span>
+  </h1>
+
+  <p class="hero-sub">
+    We craft <strong>blazing-fast, stunning websites</strong> for Hyderabad businesses —
+    from bold landing pages to full e-commerce stores.
+    Ready to launch in <strong>days, not months.</strong>
+  </p>
+
+  <div class="hero-trust">
+    <div class="ht-item">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,8 6,13 15,4"/></svg>
+      Lightning-fast delivery
+    </div>
+    <div class="ht-item">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,8 6,13 15,4"/></svg>
+      Mobile-first design
+    </div>
+    <div class="ht-item">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1,8 6,13 15,4"/></svg>
+      1 year hosting included
+    </div>
+  </div>
+
+  <div class="hero-btns">
+    <button class="btn btn-primary" onclick="scroll('contact')">Start your project →</button>
+    <button class="btn btn-ghost" onclick="scroll('portfolio')">View our work</button>
+  </div>
+
+  <div class="hero-statsbar">
+    <div class="hsb-item">
+      <div class="hsb-num" data-count="50">0+</div>
+      <div class="hsb-label">Sites Delivered</div>
+    </div>
+    <div class="hsb-item">
+      <div class="hsb-num">4.9★</div>
+      <div class="hsb-label">Avg Rating</div>
+    </div>
+    <div class="hsb-item">
+      <div class="hsb-num">3 days</div>
+      <div class="hsb-label">Avg Turnaround</div>
+    </div>
+    <div class="hsb-item">
+      <div class="hsb-num">100%</div>
+      <div class="hsb-label">Satisfaction</div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <div class="ticker-item"><span class="ticker-dot"></span>Business Websites</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>E-Commerce Stores</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Landing Pages</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>SEO Optimization</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Speed &amp; Redesign</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Mobile-First Design</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>WhatsApp Integration</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Google Maps</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Fast Delivery</div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item"><span class="ticker-dot"></span>Business Websites</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>E-Commerce Stores</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Landing Pages</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>SEO Optimization</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Speed &amp; Redesign</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Mobile-First Design</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>WhatsApp Integration</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Google Maps</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Fast Delivery</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="section-tag reveal">— What we offer</div>
+    <div class="section-title reveal">Services built for <span>real results</span></div>
+    <div class="section-sub reveal">Everything your Hyderabad business needs to grow online — designed, built, and launched fast.</div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="s-icon">🌐</div>
+        <div class="s-title">Business Website</div>
+        <div class="s-desc">Professional, branded websites that establish trust and convert visitors into customers.</div>
+        <ul class="s-features">
+          <li>5–10 custom pages</li>
+          <li>Fully mobile-responsive</li>
+          <li>Contact form + WhatsApp button</li>
+          <li>Google Maps integration</li>
+          <li>Basic SEO setup</li>
+        </ul>
+        <div class="s-price">From ₹4,999</div>
+      </div>
+      <div class="service-card featured reveal" style="transition-delay:.07s">
+        <div class="s-icon">🛒</div>
+        <div class="s-title">Online Store</div>
+        <div class="s-desc">Full-featured e-commerce with UPI/card payments, product pages, and order management.</div>
+        <ul class="s-features">
+          <li>Unlimited products</li>
+          <li>Razorpay / UPI payments</li>
+          <li>Order management panel</li>
+          <li>Inventory tracking</li>
+          <li>WhatsApp order alerts</li>
+        </ul>
+        <div class="s-price">From ₹9,999</div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.14s">
+        <div class="s-icon">🎯</div>
+        <div class="s-title">Landing Page</div>
+        <div class="s-desc">High-converting single pages built for product launches, ad campaigns, or lead generation.</div>
+        <ul class="s-features">
+          <li>Designed to convert</li>
+          <li>Fast load — under 2 seconds</li>
+          <li>Lead capture form</li>
+          <li>A/B ready structure</li>
+        </ul>
+        <div class="s-price">From ₹2,499</div>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.21s">
+        <div class="s-icon">⚡</div>
+        <div class="s-title">Redesign &amp; Speed</div>
+        <div class="s-desc">Transform your slow or outdated website into something blazing-fast and strikingly modern.</div>
+        <ul class="s-features">
+          <li>Google PageSpeed boost</li>
+          <li>Modern UI overhaul</li>
+          <li>Image &amp; code optimisation</li>
+          <li>SEO health check</li>
+        </ul>
+        <div class="s-price">From ₹3,499</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="container">
+    <div class="section-tag reveal">— Why Volirus</div>
+    <div class="section-title reveal">What sets us <span>apart</span></div>
+    <div class="section-sub reveal">We're not just developers — we're partners invested in your business growth.</div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">🚀</span>
+        <div class="why-title">Delivered in 3 Days</div>
+        <div class="why-desc">Most of our projects go live within 72 hours of approval. Fast execution without cutting corners.</div>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.07s">
+        <span class="why-icon">📱</span>
+        <div class="why-title">Mobile-First Always</div>
+        <div class="why-desc">Over 80% of Hyderabad users browse on phones. Every site we build looks perfect on all screen sizes.</div>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.14s">
+        <span class="why-icon">💬</span>
+        <div class="why-title">WhatsApp-Based Support</div>
+        <div class="why-desc">Talk directly to our team anytime on WhatsApp. No ticketing systems, no delays — just fast answers.</div>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.21s">
+        <span class="why-icon">🎨</span>
+        <div class="why-title">Unique Designs</div>
+        <div class="why-desc">We never use generic templates. Every project gets a fully custom design tailored to your brand identity.</div>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.28s">
+        <span class="why-icon">🔒</span>
+        <div class="why-title">Fast &amp; Secure Hosting</div>
+        <div class="why-desc">Every website is hosted on our lightning-fast, secure servers with 1 year of free hosting included.</div>
+      </div>
+      <div class="why-card reveal" style="transition-delay:.35s">
+        <span class="why-icon">🔁</span>
+        <div class="why-title">Unlimited Revisions</div>
+        <div class="why-desc">We iterate until you're 100% thrilled. No surprise extra charges — revisions are included in every plan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="section-tag reveal">— Who we are</div>
+    <div class="section-title reveal">Hyderabad's <span>dedicated</span> web studio</div>
+    <div class="about-inner">
+      <div class="about-text reveal">
+        <p>
+          <strong>Volirus Web Studio</strong> was founded with one mission: to give Hyderabad businesses the professional online presence they deserve — at prices that make sense for the local market.
+        </p>
+        <p>
+          We are a lean, focused team of designers and developers based in Hyderabad, Telangana. We work exclusively with small and medium businesses — restaurants, boutiques, gyms, coaching centres, clinics, and more — who want to compete online without overpaying.
+        </p>
+        <p>
+          Unlike large agencies that assign juniors and forget you, <strong>every project at Volirus is handled directly by our senior team.</strong> We communicate clearly, deliver on time, and stay available long after launch.
+        </p>
+        <div class="about-pills">
+          <div class="about-pill">React &amp; Next.js</div>
+          <div class="about-pill">WordPress</div>
+          <div class="about-pill">Shopify</div>
+          <div class="about-pill">Custom HTML/CSS</div>
+          <div class="about-pill">UX Design</div>
+          <div class="about-pill">SEO</div>
+          <div class="about-pill">Razorpay Integration</div>
+          <div class="about-pill">WhatsApp API</div>
+        </div>
+      </div>
+      <div class="about-vals reveal">
+        <div class="about-val">
+          <div class="about-val-num" data-count="50">0</div>
+          <div class="about-val-label">Projects completed</div>
+        </div>
+        <div class="about-val">
+          <div class="about-val-num">4.9★</div>
+          <div class="about-val-label">Average rating</div>
+        </div>
+        <div class="about-val">
+          <div class="about-val-num">3 days</div>
+          <div class="about-val-label">Average delivery</div>
+        </div>
+        <div class="about-val">
+          <div class="about-val-num">100%</div>
+          <div class="about-val-label">Client satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries-section">
+  <div class="container">
+    <div class="section-tag reveal">— Industries we serve</div>
+    <div class="section-title reveal">Built for every <span>business type</span></div>
+    <div class="section-sub reveal">We've built websites across dozens of industries in Hyderabad and Telangana.</div>
+    <div class="industry-grid">
+      <div class="industry-card reveal">
+        <span class="ind-icon">🍽️</span>
+        <div class="ind-name">Restaurants &amp; Cafes</div>
+        <div class="ind-desc">Online menus, table booking, Zomato-ready</div>
+      </div>
+      <div class="industry-card reveal" style="transition-delay:.06s">
+        <span class="ind-icon">👗</span>
+        <div class="ind-name">Fashion &amp; Boutiques</div>
+        <div class="ind-desc">Lookbooks, product shops, Instagram links</div>
+      </div>
+      <div class="industry-card reveal" style="transition-delay:.12s">
+        <span class="ind-icon">💪</span>
+        <div class="ind-name">Gyms &amp; Fitness</div>
+        <div class="ind-desc">Class schedules, membership signups, trainers</div>
+      </div>
+      <div class="industry-card reveal" style="transition-delay:.18s">
+        <span class="ind-icon">📚</span>
+        <div class="ind-name">Education &amp; Coaching</div>
+        <div class="ind-desc">Course listings, admissions, student portals</div>
+      </div>
+      <div class="industry-card reveal" style="transition-delay:.24s">
+        <span class="ind-icon">🏥</span>
+        <div class="ind-name">Clinics &amp; Healthcare</div>
+        <div class="ind-desc">Doctor profiles, appointment booking, trust</div>
+      </div>
+      <div class="industry-card reveal" style="transition-delay:.30s">
+        <span class="ind-icon">🏗️</span>
+        <div class="ind-name">Real Estate</div>
+        <div class="ind-desc">Property listings, virtual tours, lead forms</div>
+      </div>
+      <div class="industry-card reveal" style="transition-delay:.36s">
+        <span class="ind-icon">⚙️</span>
+        <div class="ind-name">Services &amp; Trade</div>
+        <div class="ind-desc">Electricians, plumbers, AC repair &amp; more</div>
+      </div>
+      <div class="industry-card reveal" style="transition-delay:.42s">
+        <span class="ind-icon">🎉</span>
+        <div class="ind-name">Events &amp; Weddings</div>
+        <div class="ind-desc">Galleries, packages, RSVP &amp; booking flows</div>
+      </div>
+      <div class="industry-card reveal" style="transition-delay:.48s">
+        <span class="ind-icon">🛍️</span>
+        <div class="ind-name">Retail &amp; FMCG</div>
+        <div class="ind-desc">Product catalogues, WhatsApp ordering</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="container">
+    <div class="section-tag reveal">— How we work</div>
+    <div class="section-title reveal">Simple process, <span>fast results</span></div>
+    <div class="section-sub reveal">We've streamlined everything so you can focus on your business while we handle the web.</div>
+    <div class="process-steps">
+      <div class="p-step reveal">
+        <div class="p-num">1</div>
+        <div class="p-content">
+          <div class="p-title">Discovery Call (Free)</div>
+          <div class="p-desc">We start with a 10–15 minute WhatsApp or phone call. You share your business goals, brand, and what pages you need. No forms, no jargon — just a real conversation.</div>
+          <div class="p-time">Day 1 · 15 minutes of your time</div>
+        </div>
+      </div>
+      <div class="p-step reveal" style="transition-delay:.08s">
+        <div class="p-num">2</div>
+        <div class="p-content">
+          <div class="p-title">Quote &amp; Agreement</div>
+          <div class="p-desc">We send a clear, itemised quote within 2 hours. No hidden fees. Once you approve and pay the 50% advance, we immediately begin design.</div>
+          <div class="p-time">Day 1 · Same-day quote</div>
+        </div>
+      </div>
+      <div class="p-step reveal" style="transition-delay:.16s">
+        <div class="p-num">3</div>
+        <div class="p-content">
+          <div class="p-title">Design &amp; Development</div>
+          <div class="p-desc">Our team builds your fully custom website — pixel-perfect, fast-loading, and mobile-optimised. You'll see a preview via a live link within 48 hours.</div>
+          <div class="p-time">Day 2–3 · You watch it come alive</div>
+        </div>
+      </div>
+      <div class="p-step reveal" style="transition-delay:.24s">
+        <div class="p-num">4</div>
+        <div class="p-content">
+          <div class="p-title">Review &amp; Revisions</div>
+          <div class="p-desc">Go through the preview and tell us what to change. We offer unlimited revisions — no extra charge. Tweak content, colours, layout — anything until it's perfect.</div>
+          <div class="p-time">Day 3–4 · Unlimited revisions</div>
+        </div>
+      </div>
+      <div class="p-step reveal" style="transition-delay:.32s">
+        <div class="p-num">5</div>
+        <div class="p-content">
+          <div class="p-title">Launch &amp; Handover</div>
+          <div class="p-desc">Once you approve, we deploy to your domain, test on all devices, and hand over full access. Your site is live and 100% yours — forever.</div>
+          <div class="p-time">Day 4–5 · You're live online 🚀</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="portfolio-section">
+  <div class="container">
+    <div class="section-tag reveal">— Our work</div>
+    <div class="section-title reveal">Projects we're <span>proud of</span></div>
+    <div class="section-sub reveal">A glimpse at some of the Hyderabad businesses we've helped grow online.</div>
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal">
+        <div class="portfolio-thumb pt-restaurant"><div class="portfolio-thumb-inner">🍽️</div></div>
+        <div class="portfolio-info">
+          <div class="portfolio-category">Restaurant</div>
+          <div class="portfolio-title">Spice Garden Restaurant</div>
+          <div class="portfolio-desc">Full business website with online menu, table booking form, Google Maps, and WhatsApp ordering. Delivered in 2 days.</div>
+          <div class="portfolio-result">40% increase in bookings within 1 month</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal" style="transition-delay:.08s">
+        <div class="portfolio-thumb pt-boutique"><div class="portfolio-thumb-inner">👗</div></div>
+        <div class="portfolio-info">
+          <div class="portfolio-category">E-Commerce</div>
+          <div class="portfolio-title">Bloom Boutique</div>
+          <div class="portfolio-desc">Complete Shopify store with Razorpay integration, 200+ products, lookbook gallery, and Instagram shopping feed.</div>
+          <div class="portfolio-result">₹1.2L in online sales in first month</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal" style="transition-delay:.16s">
+        <div class="portfolio-thumb pt-fitness"><div class="portfolio-thumb-inner">💪</div></div>
+        <div class="portfolio-info">
+          <div class="portfolio-category">Fitness &amp; Wellness</div>
+          <div class="portfolio-title">IronFlex Gym, Kukatpally</div>
+          <div class="portfolio-desc">Modern fitness website with trainer profiles, membership packages, class schedule, and a high-speed landing page for lead ads.</div>
+          <div class="portfolio-result">65 new member inquiries in 30 days</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal" style="transition-delay:.24s">
+        <div class="portfolio-thumb pt-education"><div class="portfolio-thumb-inner">📚</div></div>
+        <div class="portfolio-info">
+          <div class="portfolio-category">Education</div>
+          <div class="portfolio-title">Nair Tutorials, Banjara Hills</div>
+          <div class="portfolio-desc">Coaching centre website with course listings, batch schedules, testimonials, and a WhatsApp-based admission enquiry flow.</div>
+          <div class="portfolio-result">Ranked on Google Page 1 within 6 weeks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="container">
+    <div class="section-tag reveal">— Transparent pricing</div>
+    <div class="section-title reveal">Plans that <span>fit your budget</span></div>
+    <div class="section-sub reveal">No surprise fees. No hidden add-ons. Just honest pricing for real Hyderabad businesses.</div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="price-name">Starter</div>
+        <div class="price-tagline">Perfect for new businesses &amp; freelancers</div>
+        <div class="price-amount"><sup>₹</sup>4,999<sub>/project</sub></div>
+        <ul class="price-features">
+          <li><span class="pf-check">✓</span> Up to 5 pages</li>
+          <li><span class="pf-check">✓</span> Mobile-responsive design</li>
+          <li><span class="pf-check">✓</span> Contact form + WhatsApp button</li>
+          <li><span class="pf-check">✓</span> 1 year of secure hosting</li>
+          <li><span class="pf-check">✓</span> 1 year of hosting</li>
+          <li><span class="pf-check">✓</span> Google Maps integration</li>
+          <li><span class="pf-check">✓</span> Basic SEO setup</li>
+          <li><span class="pf-x">✗</span> E-commerce / payments</li>
+        </ul>
+      </div>
+      <div class="pricing-card popular reveal" style="transition-delay:.08s">
+        <div class="price-name" style="margin-top:14px">Growth</div>
+        <div class="price-tagline">For businesses ready to scale online</div>
+        <div class="price-amount"><sup>₹</sup>9,999<sub>/project</sub></div>
+        <ul class="price-features">
+          <li><span class="pf-check">✓</span> Up to 10 pages</li>
+          <li><span class="pf-check">✓</span> Custom premium design</li>
+          <li><span class="pf-check">✓</span> E-commerce with Razorpay / UPI</li>
+          <li><span class="pf-check">✓</span> Product catalogue (50 products)</li>
+          <li><span class="pf-check">✓</span> WhatsApp order notifications</li>
+          <li><span class="pf-check">✓</span> 1 year of secure hosting</li>
+          <li><span class="pf-check">✓</span> Advanced SEO + sitemap</li>
+          <li><span class="pf-check">✓</span> Instagram &amp; social integration</li>
+        </ul>
+      </div>
+      <div class="pricing-card reveal" style="transition-delay:.16s">
+        <div class="price-name">Enterprise</div>
+        <div class="price-tagline">Full-scale custom solution for larger businesses</div>
+        <div class="price-amount" style="font-size:1.5rem;padding-top:4px">Custom Quote</div>
+        <ul class="price-features">
+          <li><span class="pf-check">✓</span> Unlimited pages</li>
+          <li><span class="pf-check">✓</span> Full e-commerce (unlimited products)</li>
+          <li><span class="pf-check">✓</span> Custom admin dashboard</li>
+          <li><span class="pf-check">✓</span> Multi-branch / franchise support</li>
+          <li><span class="pf-check">✓</span> CRM &amp; lead management</li>
+          <li><span class="pf-check">✓</span> Priority support (24/7)</div>
+          <li><span class="pf-check">✓</span> Dedicated project manager</li>
+          <li><span class="pf-check">✓</span> Monthly performance reports</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section">
+  <div class="container">
+    <div class="section-tag reveal">— Client reviews</div>
+    <div class="section-title reveal">What Hyderabad businesses <span>say about us</span></div>
+    <div class="section-sub reveal">Real feedback from real local businesses — no fake reviews, no paid endorsements.</div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"Volirus delivered our restaurant website in just 2 days. It looks stunning on mobile and our bookings went up 40% in the first month! Best decision we made this year."</div>
+        <div class="reviewer"><div class="avatar">RK</div><div><div class="reviewer-name">Ravi Kumar</div><div class="reviewer-loc">Spice Garden Restaurant, Ameerpet</div></div></div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:.07s">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"I needed an online store for my clothing boutique. They built it perfectly — Razorpay payments, product photos, everything. Our sales from Instagram went up 3x. Best investment I ever made."</div>
+        <div class="reviewer"><div class="avatar">PS</div><div><div class="reviewer-name">Priya Sharma</div><div class="reviewer-loc">Bloom Boutique, Secunderabad</div></div></div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:.14s">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"Very professional team. They understood our fitness brand instantly. The site loads super fast even on 4G and we're getting 5–10 new membership inquiries every week now."</div>
+        <div class="reviewer"><div class="avatar">AM</div><div><div class="reviewer-name">Arjun Mehta</div><div class="reviewer-loc">IronFlex Gym, Kukatpally</div></div></div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:.21s">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"Affordable pricing and incredible quality. They rebuilt our slow website and now Google ranks us on the first page for our main keywords. Really impressed with the results."</div>
+        <div class="reviewer"><div class="avatar">SN</div><div><div class="reviewer-name">Sneha Nair</div><div class="reviewer-loc">Nair Tutorials, Banjara Hills</div></div></div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:.28s">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"We were skeptical about getting a website at this price but Volirus completely changed our mind. It looks like a big company site and patients now find us easily on Google Maps."</div>
+        <div class="reviewer"><div class="avatar">DV</div><div><div class="reviewer-name">Dr. Divya Venkat</div><div class="reviewer-loc">Smile Dental Clinic, Jubilee Hills</div></div></div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:.35s">
+        <div class="stars">★★★★★</div>
+        <div class="review-text">"I contacted them at 10 PM and had a full quote by 11 PM that same night. Site was live in 3 days. I've recommended Volirus to 4 other business owners already — they all love it too."</div>
+        <div class="reviewer"><div class="avatar">MR</div><div><div class="reviewer-name">Mohammed Riyaz</div><div class="reviewer-loc">Riyaz Builders, KPHB Colony</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+  <div class="container">
+    <div class="section-tag reveal">— Common questions</div>
+    <div class="section-title reveal">Frequently <span>asked questions</span></div>
+    <div class="section-sub reveal">Everything you want to know before starting your project.</div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How long does it take to build my website?
+          <span class="faq-arrow">▾</span>
+        </div>
+        <div class="faq-answer"><p>Most projects are delivered within 3–5 business days. Simple landing pages can be ready in 24 hours. Larger e-commerce stores may take 5–7 days. We always give you a clear timeline upfront and stick to it.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          What do I need to provide to get started?
+          <span class="faq-arrow">▾</span>
+        </div>
+        <div class="faq-answer"><p>Just your business name, logo (if you have one), the text/content you want on your site, and any photos you'd like to use. No logo? No problem — we can help with a basic design. No content? We can write basic copy for you as well.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Will I own my website fully?
+          <span class="faq-arrow">▾</span>
+        </div>
+        <div class="faq-answer"><p>Absolutely. Once the project is complete and final payment is made, the website, domain, and all files are 100% yours. We hand over full admin access to everything. No lock-in, no monthly fees unless you choose optional maintenance.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          What is included in hosting?
+          <span class="faq-arrow">▾</span>
+        </div>
+        <div class="faq-answer"><p>We include 1 year of hosting on our fast, secure servers with every project. After the first year, hosting renewal is available at ₹1,499/year — or we can help you migrate to any host you prefer.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Can you update my existing website?
+          <span class="faq-arrow">▾</span>
+        </div>
+        <div class="faq-answer"><p>Yes! We offer website redesign, speed optimisation, and content update services. Whether you need a full overhaul or just a few changes, we're happy to help. Contact us for a free assessment of your existing site.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Do you offer payment in instalments?
+          <span class="faq-arrow">▾</span>
+        </div>
+        <div class="faq-answer"><p>Yes. We require 50% advance before we start, and the remaining 50% upon delivery (before going live). For larger projects over ₹15,000, we can discuss a 3-part payment plan. All payments are accepted via UPI, bank transfer, or Razorpay.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Do you build websites outside Hyderabad?
+          <span class="faq-arrow">▾</span>
+        </div>
+        <div class="faq-answer"><p>Yes! While our core market is Hyderabad and Telangana, we work with businesses across India. Everything is handled online via WhatsApp and video calls, so location is never a barrier.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-tag reveal">— Let's build together</div>
+    <div class="section-title reveal">Start your project <span>today</span></div>
+    <div class="contact-inner-solo reveal">
+      <p style="font-size:.92rem;color:var(--muted);line-height:1.85;margin-bottom:28px;font-weight:300;max-width:540px;margin-left:auto;margin-right:auto;text-align:center">Ready to take your business online? Get in touch and we'll respond within a few hours. Free consultation — no pressure, no commitment. Just an honest conversation about your goals.</p>
+      <div class="contact-ways-grid">
+        <div class="contact-row">
+          <div class="c-icon-wrap">📱</div>
+          <div><div class="c-label">WhatsApp / Call</div><div class="c-val">+91 93927 20519</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon-wrap">✉️</div>
+          <div><div class="c-label">Email us</div><div class="c-val">voliruswebstudio@gmail.com</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon-wrap">🌐</div>
+          <div><div class="c-label">Website</div><div class="c-val">voliruswebstudio.in</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon-wrap">📍</div>
+          <div><div class="c-label">Based in</div><div class="c-val">Hyderabad, Telangana, India</div></div>
+        </div>
+        <div class="contact-row">
+          <div class="c-icon-wrap">🕐</div>
+          <div><div class="c-label">Working hours</div><div class="c-val">Mon–Sat, 9 AM – 9 PM IST</div></div>
+        </div>
+      </div>
+      <div style="margin-top:32px;max-width:420px;margin-left:auto;margin-right:auto">
+        <a href="https://wa.me/919392720519?text=Hi%20Volirus%20Web%20Studio!%20I%20want%20a%20free%20quote%20for%20my%20website." style="text-decoration:none">
+          <button class="btn btn-primary" style="width:100%;padding:16px;font-size:.95rem;display:flex;align-items:center;justify-content:center;gap:11px;border-radius:12px">
+            <span>💬</span> Chat on WhatsApp — Get Free Quote
+          </button>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <div class="footer-logo-mark">V</div>
+          <div class="footer-logo-name"><span>Volirus</span> Web Studio</div>
+        </div>
+        <div class="footer-brand-desc">Hyderabad's dedicated web design studio. We build fast, beautiful, high-performing websites for businesses that want to grow online.</div>
+        <div class="footer-social">
+          <a class="footer-social-link" href="https://wa.me/919392720519" title="WhatsApp">💬</a>
+          <a class="footer-social-link" href="mailto:voliruswebstudio@gmail.com" title="Email">✉️</a>
+          <a class="footer-social-link" href="#" title="Instagram">📸</a>
+          <a class="footer-social-link" href="#" title="LinkedIn">🔗</a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-col-title">Services</div>
+          <div class="footer-links-list">
+            <a href="#services">Business Websites</a>
+            <a href="#services">Online Stores</a>
+            <a href="#services">Landing Pages</a>
+            <a href="#services">Redesign &amp; Speed</a>
+            <a href="#pricing">Pricing Plans</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Company</div>
+          <div class="footer-links-list">
+            <a href="#about">About Us</a>
+            <a href="#portfolio">Our Work</a>
+            <a href="#reviews">Client Reviews</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 <span>Volirus Web Studio</span> · Hyderabad, Telangana, India · All rights reserved</div>
+      <div class="footer-copy">Building the web, one blazing-fast site at a time 🚀 · <span>voliruswebstudio@gmail.com</span> · +91 93927 20519</div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<a href="https://wa.me/919392720519?text=Hi%20Volirus%20Web%20Studio!%20I%20want%20a%20free%20quote." style="text-decoration:none">
+  <button class="floating-cta">
+    <span class="wa-icon">💬</span> WhatsApp Us
+  </button>
+</a>
+
+<script>
+/* ── SMOOTH SCROLL HELPER ── */
+function scrollTo(id){ document.getElementById(id)?.scrollIntoView({behavior:'smooth'}) }
+
+/* ── MOBILE MENU ── */
+let mobileMenuOpen = false;
+function toggleMobileMenu(){
+  mobileMenuOpen = !mobileMenuOpen;
+  const menu = document.getElementById('mobileMenu');
+  const menuIcon = document.getElementById('menuIcon');
+  const closeIcon = document.getElementById('closeIcon');
+  menu.style.display = mobileMenuOpen ? 'block' : 'none';
+  menuIcon.style.display = mobileMenuOpen ? 'none' : 'block';
+  closeIcon.style.display = mobileMenuOpen ? 'block' : 'none';
+}
+function closeMobileMenu(){
+  mobileMenuOpen = false;
+  document.getElementById('mobileMenu').style.display = 'none';
+  document.getElementById('menuIcon').style.display = 'block';
+  document.getElementById('closeIcon').style.display = 'none';
+}
+// close menu if user clicks outside
+document.addEventListener('click', e => {
+  if(mobileMenuOpen && !e.target.closest('nav') && !e.target.closest('#mobileMenu')){
+    closeMobileMenu();
+  }
+});
+
+/* ── ACTIVE NAV HIGHLIGHT ON SCROLL ── */
+const navSections = ['services','about','portfolio','pricing','reviews','contact'];
+function updateActiveNav(){
+  let current = '';
+  navSections.forEach(id => {
+    const el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top <= 100) current = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('nav-active', a.getAttribute('href') === '#'+current);
+  });
+}
+window.addEventListener('scroll', updateActiveNav, {passive:true});
+
+/* ── PARTICLE CANVAS ── */
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+function rand(a,b){ return Math.random()*(b-a)+a }
+function initParticles(){
+  particles = [];
+  const count = Math.min(Math.floor(W/9), 120);
+  for(let i=0;i<count;i++){
+    particles.push({
+      x:rand(0,W),y:rand(0,H),vx:rand(-.28,.28),vy:rand(-.28,.28),
+      r:rand(1,2.4),alpha:rand(.18,.55),
+      color: Math.random()>.6?'167,139,250':'124,58,237'
+    });
+  }
+}
+initParticles(); window.addEventListener('resize',initParticles);
+function drawFrame(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.color},${p.alpha})`; ctx.fill();
+  });
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<88){
+        ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.strokeStyle=`rgba(124,58,237,${.11*(1-d/88)})`; ctx.lineWidth=.5; ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawFrame);
+}
+drawFrame();
+
+/* ── SCROLL REVEAL ── */
+function revealOnScroll(){
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight - 55) el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll', revealOnScroll, {passive:true});
+revealOnScroll();
+
+/* ── COUNTER ANIMATION ── */
+function animateCount(el, target, duration){
+  let startTime=null;
+  function step(ts){
+    if(!startTime)startTime=ts;
+    const progress=Math.min((ts-startTime)/duration,1);
+    el.textContent=Math.floor(progress*target)+(target>=50?'+':'');
+    if(progress<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const cObserver = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target, c=el.dataset.count;
+      if(c) animateCount(el,parseInt(c),1400);
+      cObserver.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cObserver.observe(el));
+
+/* ── FAQ TOGGLE ── */
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+/* ── HERO TYPEWRITER ── */
+const words = ['ignite growth','command attention','drive results','build trust'];
+let wi=0, ci=0, deleting=false;
+const h1em = document.querySelector('h1 em');
+function typeLoop(){
+  if(!h1em) return;
+  const word = words[wi];
+  if(!deleting){
+    h1em.textContent = word.slice(0,ci+1);
+    ci++;
+    if(ci===word.length){ deleting=true; setTimeout(typeLoop,2200); return; }
+  } else {
+    h1em.textContent = word.slice(0,ci-1);
+    ci--;
+    if(ci===0){ deleting=false; wi=(wi+1)%words.length; }
+  }
+  setTimeout(typeLoop, deleting ? 55 : 95);
+}
+setTimeout(typeLoop, 1800);
+</script>
+<!-- FORMSPREE AJAX removed — form no longer present -->
+
+</body>
+</html>
